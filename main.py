@@ -1,6 +1,7 @@
 import asyncio
 import logging
 import json
+import sys
 import time
 from fastapi import BackgroundTasks, FastAPI, WebSocket, status, Body, HTTPException, Response, Request, APIRouter, Depends
 from pathlib import Path
@@ -16,6 +17,7 @@ logging.basicConfig(filename="./logs/chat-processor.log",
                     level=logging.INFO)
 
 logger = logging.getLogger('chat-processor')
+logger.addHandler(logging.StreamHandler(sys.stdout))
 logging.info("Starting chat processor")
 
 

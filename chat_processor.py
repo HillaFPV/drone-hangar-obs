@@ -37,13 +37,12 @@ THERMOMETER_STEPS = 50
 class ChatProcessor:
     def __init__(self):
         # Pre-populate this with people you don't want to be able to ring the door chime upon chatting for the first time
-        self.chatters = {"HillaFPV": 0,
-                         "Dank Cloudz FPV": 0,
-                         "Allen Applewhite (Creeper FPV)": 0,
-                         "That Guy Phly": 0,
-                         "WallBanger": 0,
-                         "RidiFPV": 0,
-                         "Kevin Sumner": 0,
+        self.chatters = {"@HillaFPV": 0,
+                         "@Allen Applewhite (Creeper FPV)": 0,
+                         "@That Guy Phly": 0,
+                         "@WallBanger": 0,
+                         "@RidiFPV": 0,
+                         "@Kevin Sumner": 0,
                          }
         self.chat_total_count = 0
         self.chat_pole_fill_amount = 0
@@ -65,24 +64,23 @@ class ChatProcessor:
         }))
 
         # Chat Message Rules
-        self.dank_dunk_tank_rule = rule_engine.Rule("""
-            (author.name == "Dank Cloudz FPV" and "balls" in message.as_lower) or
-            (author.name == "HillaFPV" and "Wake up, dank!" in message)
-            """, context=self.context)
-
         self.superchat_rule = rule_engine.Rule("""
             (type == "superChat" and amountValue < 4.20) or
-            (author.name == "HillaFPV" and "!!superchat" in message)
+            (author.name == "@HillaFPV" and "!!superchat" in message)
             """, context=self.context)
 
         self.dab_superchat_rule = rule_engine.Rule("""
             (type == "superChat" and amountValue >= 4.20 and amountValue < 10.00 ) or
-            (author.name == "HillaFPV" and "!!dabsuperchat" in message)
+            (author.name == "@HillaFPV" and "!!dabsuperchat" in message)
             """, context=self.context)
 
         self.big_superchat_rule = rule_engine.Rule("""
             (type == "superChat" and amountValue > 10.00) or
-            (author.name == "HillaFPV" and "!!bigsuperchat" in message)
+            (author.name == "@HillaFPV" and "!!bigsuperchat" in message)
+            """, context=self.context)
+
+        self.toasty_rule = rule_engine.Rule("""
+            (author.name == "@HillaFPV" and "Toasty!" in message)
             """, context=self.context)
 
     def start(self):
@@ -90,13 +88,13 @@ class ChatProcessor:
         self.floodgates_open = True
     
     def reset(self):
-        self.chatters = {"HillaFPV": 0,
-                         "Dank Cloudz FPV": 0,
-                         "Allen Applewhite (Creeper FPV)": 0,
-                         "That Guy Phly": 0,
-                         "WallBanger": 0,
-                         "RidiFPV": 0,
-                         "Kevin Sumner": 0,
+        self.chatters = {"@HillaFPV": 0,
+                         "@Dank Cloudz FPV": 0,
+                         "@Allen Applewhite (Creeper FPV)": 0,
+                         "@That Guy Phly": 0,
+                         "@WallBanger": 0,
+                         "@RidiFPV": 0,
+                         "@Kevin Sumner": 0,
                          }
         self.chat_total_count = 0
         self.chat_pole_fill_amount = 0
@@ -254,8 +252,8 @@ class ChatProcessor:
                     sceneName=launchpoint_scene_name
                 ))
 
-            if self.dank_dunk_tank_rule.matches(flat_message):
-                send_websocket_message("dank dunk tank")
+            if self.toasty_rule.matches(flat_message):
+                send_websocket_message("toasty")
 
 
 while True:
