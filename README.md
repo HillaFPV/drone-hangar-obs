@@ -1,13 +1,11 @@
 In one terminal:
 ```bash
-source venv/scripts/activate
-fastapi dev
+uv run fastapi dev
 ```
 
 In another:
 ```bash
-source venv/scripts/activate
-python chat_watcher.py
+uv run python chat_watcher.py
 ```
 
 YT-Chat <-> FastAPI <-> OBS
