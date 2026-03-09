@@ -1,6 +1,5 @@
 import argparse
 import json
-import random
 from typing import Any, cast
 
 from yt_dlp import YoutubeDL
@@ -100,7 +99,7 @@ def main():
             print()
 
             if vid_num == 3:
-                print(f"\n>>> ANXIETY SIMULATOR v4.20 patch level 69 <<<\n")
+                print("\n>>> ANXIETY SIMULATOR v4.20 patch level 69 <<<\n")
 
             video_url = video.get("url")
             if not video_url:
