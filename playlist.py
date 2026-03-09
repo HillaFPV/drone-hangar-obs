@@ -65,6 +65,7 @@ def main():
         ydl_opts: Any = {
             "ignoreerrors": True,
             "quiet": True,
+            "no_warnings": not args.debug,
             "download": False,
         }
 
