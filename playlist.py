@@ -73,17 +73,21 @@ def main():
                 dict[str, Any], ydl.extract_info(playlist_url, download=False)
             )
 
-        # Iterate through the entries (individual videos)
-        vid_num = 1
-        for video in playlist_data.get("entries", []):
-            if video is None:
-                continue
+        # Iterate through valid entries (individual videos)
+        valid_entries = [video for video in playlist_data.get("entries", []) if video]
+        total_videos = len(valid_entries)
 
+        if total_videos == 0:
+            print("No playable videos found in playlist.")
+            return
+
+        for vid_num, video in enumerate(valid_entries, start=1):
             if args.debug:
                 print(f"--- DEBUG payload for item {vid_num} ---")
                 print(json.dumps(video, indent=2, ensure_ascii=False, default=str))
 
-            print(f"[{vid_num}]")
+            percent_complete = (vid_num / total_videos) * 100
+            print(f"[{vid_num}/{total_videos} - {percent_complete:.1f}%]")
             print(
                 f"{video.get('title')} ({seconds_to_mm_ss(video.get('duration'))}) | "
             )
@@ -100,8 +104,6 @@ def main():
             video_url = video.get("url")
             if not video_url:
                 continue
-
-            vid_num = vid_num + 1
 
     except Exception as e:
         print(f"An unexpected error occurred: {e}")
